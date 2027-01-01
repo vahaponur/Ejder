@@ -1,13 +1,13 @@
 // Crossover under abuse: any block size, random settings, broken input, denormals, odd calls.
 
 #include "tfw.h"
+#include "cpu_time.h"
 
 #include "ejder/Basics.h"
 #include "ejder/Crossover.h"
 
 #include <algorithm>
 #include <array>
-#include <chrono>
 #include <cmath>
 #include <cstdint>
 #include <cstring>
@@ -158,9 +158,9 @@ std::vector<Event> movingScript (CrossoverMode firstMode, int numSamples, double
 
 double secondsFor (Crossover& xover, const std::vector<Signal>& input)
 {
-    const auto t0 = std::chrono::steady_clock::now();
+    const double start = threadCpuSeconds();
     run (xover, input, {}, fixedBlocks (512));
-    return std::chrono::duration<double> (std::chrono::steady_clock::now() - t0).count();
+    return threadCpuSeconds() - start;
 }
 } // namespace
 

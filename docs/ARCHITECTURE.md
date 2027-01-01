@@ -24,6 +24,7 @@ Ejder/
     src/<module>/*.cpp      one folder per module
     stub/EngineStub.cpp     pass-through engine, used with -DEJDER_STUB_ENGINE=ON
     tests/tfw.h             tiny test framework (TEST_CASE / CHECK / CHECK_NEAR / CHECK_MSG / TFW_MAIN)
+    tests/cpu_time.h        the clock for tests that judge cost (independent of machine load)
     tests/test_*.cpp        tests of the shared basics
     tests/<module>/test_*.cpp   -> executable + ctest entry (name = file name, must be unique)
     tests/<module>/bench_*.cpp  -> executable only (benchmarks, measurement tools)
