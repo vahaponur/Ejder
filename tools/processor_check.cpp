@@ -243,6 +243,16 @@ void pump (double seconds = 0.02)
     pumpMessages (seconds);
 }
 
+/** Runs the message loop until the condition holds, but not for ever: how soon the interface follows
+    a change depends on how busy the machine is. Returns whether it holds. */
+bool pumpUntil (const std::function<bool()>& condition, double maxSeconds = 5.0)
+{
+    for (double waited = 0.0; waited < maxSeconds && ! condition(); waited += 0.02)
+        pump (0.02);
+
+    return condition();
+}
+
 /** Long enough for the processor's housekeeping timer (80 ms) to fire at least twice. */
 void pumpPastHousekeeping() { pump (0.25); }
 
@@ -4199,13 +4209,11 @@ void testEditor()
             const juce::Point<float> at (5.0f, 5.0f);
             toggle->mouseDown (mouseEventFor (*toggle, at, at, 1, false));
             toggle->mouseUp (mouseEventFor (*toggle, at, at, 1, false));
-            pump (0.1);
-            expect (dockShows (editor.get(), true, false), "the dock's button opens it on the source view");
+            expect (pumpUntil ([&] { return dockShows (editor.get(), true, false); }), "the dock's button opens it on the source view");
         }
 
         p.getUiState().setProperty (UiIDs::modMatrixOpen, true, nullptr);
-        pump (0.1);
-        expect (dockShows (editor.get(), true, true), "the matrix flag switches the view");
+        expect (pumpUntil ([&] { return dockShows (editor.get(), true, true); }), "the matrix flag switches the view");
         destroyEditor (p, editor);
 
         editor.reset (p.createEditorAndMakeActive());
@@ -4224,8 +4232,7 @@ void testEditor()
         editor.reset (r.createEditorAndMakeActive());
         expect (dockShows (editor.get(), false, false), "(another fresh editor)");
         restoreState (r, saved);
-        pump (0.3);
-        expect (dockShows (editor.get(), true, true), "an open editor follows a session that is restored under it");
+        expect (pumpUntil ([&] { return dockShows (editor.get(), true, true); }), "an open editor follows a session that is restored under it");
         destroyEditor (r, editor);
     }
 

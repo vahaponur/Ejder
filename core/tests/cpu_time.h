@@ -35,3 +35,10 @@ inline double threadCpuSeconds() noexcept
     return (double) now.tv_sec + 1.0e-9 * (double) now.tv_nsec;
 }
 #endif
+
+/** Limits are written for an Apple M-series processor. Other machines may take this much longer. */
+#if defined(__APPLE__) && defined(__aarch64__)
+constexpr double kMachineFactor = 1.0;
+#else
+constexpr double kMachineFactor = 4.0;
+#endif
