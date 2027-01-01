@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<EjderPreset version="1" name="Parallel Forge" category="Drums" author="Vahap Labs"
+<EjderPreset version="1" name="Parallel Forge" category="Drums" author="Asynced Labs"
              description="Parallel drum crush: hard-clipped and squeezed flat, then tucked in under the dry kit. The mix sets how much.">
   <Parameters>
     <PARAM id="in_gain" value="4"/>

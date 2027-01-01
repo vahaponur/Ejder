@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<EjderPreset version="1" name="Paper Radio" category="Vocals" author="Vahap Labs"
+<EjderPreset version="1" name="Paper Radio" category="Vocals" author="Asynced Labs"
              description="A voice through a small speaker: lows and highs are muted, the middle is clipped by an op-amp and squashed.">
   <Parameters>
     <PARAM id="xover_slope" value="48 dB/oct"/>

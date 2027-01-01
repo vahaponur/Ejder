@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<EjderPreset version="1" name="Kick Anvil" category="Drums" author="Vahap Labs"
+<EjderPreset version="1" name="Kick Anvil" category="Drums" author="Asynced Labs"
              description="For kick and low drums: iron weight in the sub, a gated and tightened middle, an op-amp click on top.">
   <Parameters>
     <PARAM id="num_bands" value="3"/>

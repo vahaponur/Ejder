@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<EjderPreset version="1" name="Breathing Coals" category="Motion" author="Vahap Labs"
+<EjderPreset version="1" name="Breathing Coals" category="Motion" author="Asynced Labs"
              description="The drive of the upper band swells and fades once per bar while it drifts slowly across the stereo field. Follows the host tempo.">
   <Parameters>
     <PARAM id="num_bands" value="2"/>

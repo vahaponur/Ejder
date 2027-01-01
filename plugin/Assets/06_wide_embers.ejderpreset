@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<EjderPreset version="1" name="Wide Embers" category="Bus" author="Vahap Labs"
+<EjderPreset version="1" name="Wide Embers" category="Bus" author="Asynced Labs"
              description="Mono-safe lows, a warm centre and saturated highs pushed out to the sides.">
   <Parameters>
     <PARAM id="num_bands" value="3"/>

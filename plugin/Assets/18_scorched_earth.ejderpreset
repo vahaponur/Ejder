@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<EjderPreset version="1" name="Scorched Earth" category="Destroy" author="Vahap Labs"
+<EjderPreset version="1" name="Scorched Earth" category="Destroy" author="Asynced Labs"
              description="Nothing survives: a rectified sub, fuzz, a howling shredder in the middle, wavefolding and crushed bits on top.">
   <Parameters>
     <PARAM id="out_gain" value="0"/>

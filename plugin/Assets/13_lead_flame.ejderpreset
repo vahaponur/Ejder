@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<EjderPreset version="1" name="Lead Flame" category="Guitar" author="Vahap Labs"
+<EjderPreset version="1" name="Lead Flame" category="Guitar" author="Asynced Labs"
              description="Guitar lead: a tight clean-amp low end under a high-gain stack with long sustain. The gate keeps it quiet between phrases.">
   <Parameters>
     <PARAM id="quality" value="High (4x)"/>

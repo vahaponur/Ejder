@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<EjderPreset version="1" name="Sub Furnace" category="Bass" author="Vahap Labs"
+<EjderPreset version="1" name="Sub Furnace" category="Bass" author="Asynced Labs"
              description="Makes a sub audible on small speakers: low-order harmonics of the bottom octaves and a mild diode bite above.">
   <Parameters>
     <PARAM id="num_bands" value="2"/>

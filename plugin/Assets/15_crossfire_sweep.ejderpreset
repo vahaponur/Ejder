@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<EjderPreset version="1" name="Crossfire Sweep" category="Motion" author="Vahap Labs"
+<EjderPreset version="1" name="Crossfire Sweep" category="Motion" author="Asynced Labs"
              description="Both crossovers wander in tempo, so the distorted middle band travels up and down the spectrum.">
   <Parameters>
     <PARAM id="xover_slope" value="12 dB/oct"/>

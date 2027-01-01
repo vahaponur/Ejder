@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<EjderPreset version="1" name="Touch Ignition" category="Motion" author="Vahap Labs"
+<EjderPreset version="1" name="Touch Ignition" category="Motion" author="Asynced Labs"
              description="Play harder, burn hotter: an envelope follower opens the drive and the presence of the upper band, so quiet notes stay clean.">
   <Parameters>
     <PARAM id="num_bands" value="2"/>

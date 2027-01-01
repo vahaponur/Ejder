@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<EjderPreset version="1" name="Vocal Lantern" category="Vocals" author="Vahap Labs"
+<EjderPreset version="1" name="Vocal Lantern" category="Vocals" author="Asynced Labs"
              description="Vocal presence: steady console lows, a warm triode body, valve bite in the presence range and exciter air.">
   <Parameters>
     <PARAM id="quality" value="High (4x)"/>

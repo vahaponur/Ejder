@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<EjderPreset version="1" name="Quiet Ember" category="Master" author="Vahap Labs"
+<EjderPreset version="1" name="Quiet Ember" category="Master" author="Asynced Labs"
              description="One band of well-kept tape at low drive: a little density and a softer top for a mix bus or a master.">
   <Parameters>
     <PARAM id="quality" value="High (4x)"/>

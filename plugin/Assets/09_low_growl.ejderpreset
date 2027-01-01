@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<EjderPreset version="1" name="Low Growl" category="Bass" author="Vahap Labs"
+<EjderPreset version="1" name="Low Growl" category="Bass" author="Asynced Labs"
              description="Bass growl: a clean mono sub, a snarling valve stack in the low mids and a fuzzy edge blended in above.">
   <Parameters>
     <PARAM id="num_bands" value="3"/>

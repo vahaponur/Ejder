@@ -3,7 +3,7 @@
 // Presets and A/B compare.
 //
 //   Factory presets  embedded binary data: every plugin/Assets/*.ejderpreset, in file-name order.
-//   User presets     files in ~/Library/Audio/Presets/Vahap Labs/Ejder/ (created on first save).
+//   User presets     files in ~/Library/Audio/Presets/Asynced Labs/Ejder/ (created on first save).
 //   Init             all parameters at their defaults; always available, not a file.
 //
 // A preset stores every parameter except "bypass" and nothing of the "ui" tree. File format:
@@ -130,10 +130,16 @@ public:
 
     //---- Housekeeping ----------------------------------------------------------------------
 
-    /** ~/Library/Audio/Presets/Vahap Labs/Ejder. (A new manager starts there unless the environment
+    /** ~/Library/Audio/Presets/Asynced Labs/Ejder. (A new manager starts there unless the environment
         variable EJDER_USER_PRESET_DIR names another folder: a hook for scripted tests of the editor,
         which then also delete for good instead of using the Trash.) */
     static juce::File getDefaultUserPresetDirectory();
+
+    /** Where version 1.0.0 kept them, before the company was renamed. */
+    static juce::File getFormerUserPresetDirectory();
+
+    /** Copies `former` to `current` if `current` does not exist yet. The old folder stays as it is. */
+    static bool adoptFormerPresets (const juce::File& former, const juce::File& current);
     juce::File getUserPresetDirectory() const { return userDirectory; }
 
     /** Points the manager at another folder (tests, or a user-chosen location) and rescans. */

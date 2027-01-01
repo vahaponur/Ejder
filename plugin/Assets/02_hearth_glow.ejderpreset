@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<EjderPreset version="1" name="Hearth Glow" category="Master" author="Vahap Labs"
+<EjderPreset version="1" name="Hearth Glow" category="Master" author="Asynced Labs"
              description="Three gentle colours on a linear-phase split: iron for the lows, tape for the body, a single triode on top.">
   <Parameters>
     <PARAM id="quality" value="High (4x)"/>

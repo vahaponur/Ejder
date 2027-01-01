@@ -6,7 +6,7 @@ set(CMAKE_OSX_DEPLOYMENT_TARGET "11.0" CACHE STRING "Minimum macOS version")
 # Windows: link the C++ runtime statically, so that nobody has to install a redistributable.
 set(CMAKE_MSVC_RUNTIME_LIBRARY "MultiThreaded$<$<CONFIG:Debug>:Debug>")
 
-project(Ejder VERSION 1.0.0 LANGUAGES C CXX)
+project(Ejder VERSION 1.0.1 LANGUAGES C CXX)
 
 if(MSVC AND NOT CMAKE_CXX_COMPILER_ID MATCHES "Clang")
     message(FATAL_ERROR "Ejder uses Clang / GCC language extensions. On Windows, configure with clang-cl (see README).")
@@ -152,8 +152,8 @@ if(EJDER_BUILD_PLUGIN)
 
     juce_add_plugin(Ejder
         PRODUCT_NAME "Ejder"
-        COMPANY_NAME "Vahap Labs"
-        BUNDLE_ID "com.vahaplabs.ejder"
+        COMPANY_NAME "Asynced Labs"
+        BUNDLE_ID "com.asyncedlabs.ejder"
         PLUGIN_MANUFACTURER_CODE Vhpl
         PLUGIN_CODE Ejdr
         FORMATS VST3 AU Standalone

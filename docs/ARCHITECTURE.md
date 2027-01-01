@@ -1,7 +1,7 @@
 # Ejder — architecture and specification
 
-Ejder ("the dragon") is a multiband distortion / saturation plugin (VST3 + AU + Standalone; macOS, Windows, Linux) by
-Vahap Labs: up to six frequency bands, each with its own distortion style (25 of them, from
+Ejder is a multiband distortion / saturation plugin (VST3 + AU + Standalone; macOS, Windows, Linux) by
+Asynced Labs: up to six frequency bands, each with its own distortion style (25 of them, from
 gentle tube and tape colour to wavefolding and bit crushing), drive, feedback, dynamics, tone,
 level, pan and width; minimum-phase or linear-phase crossovers; oversampling up to 8x; and a
 modulation system (4 LFOs, 2 envelope followers, 16 routing slots) that can move almost every
@@ -318,7 +318,7 @@ rates 22.05 .. 384 kHz, 1 or 2 channels, blocks of 1 .. 8192 samples).
 * State: the APVTS tree plus a `ui` child (editor size, selected band, analyzer options, which
   panels are open, A/B slots, preset name). Forward compatible.
 * Presets: factory presets embedded from `plugin/Assets/*.ejderpreset`; user presets as files in
-  `~/Library/Audio/Presets/Vahap Labs/Ejder/`. Undo/redo through `juce::UndoManager`.
+  `~/Library/Audio/Presets/Asynced Labs/Ejder/`. Undo/redo through `juce::UndoManager`.
 
 ### Parameters
 

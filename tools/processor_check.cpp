@@ -3378,6 +3378,23 @@ void testFactoryPresets()
     expect (! presets.getUserPresetDirectory().exists(), "nothing was written anywhere");
 }
 
+void testFormerPresetFolder()
+{
+    const auto root = juce::File::getSpecialLocation (juce::File::tempDirectory)
+                          .getChildFile ("ejder_former_presets_" + juce::String::toHexString (juce::Random::getSystemRandom().nextInt64()));
+    const auto former = root.getChildFile ("Old/Ejder"), current = root.getChildFile ("New/Ejder");
+
+    expect (! PresetManager::adoptFormerPresets (former, current) && ! root.exists(), "no old presets: nothing is created");
+    expect (former.createDirectory().wasOk() && former.getChildFile ("Mine.txt").replaceWithText ("a"), "old preset");
+    expect (PresetManager::adoptFormerPresets (former, current), "the old presets are copied");
+    expect (current.getChildFile ("Mine.txt").loadFileAsString() == "a" && former.getChildFile ("Mine.txt").existsAsFile(), "the copy is complete and the old folder stays");
+    expect (current.getParentDirectory().getNumberOfChildFiles (juce::File::findFilesAndDirectories) == 1, "no leftovers");
+    former.getChildFile ("Late.txt").replaceWithText ("b");
+    expect (! PresetManager::adoptFormerPresets (former, current) && ! current.getChildFile ("Late.txt").exists(), "an existing folder is never touched");
+    expect (PresetManager::getFormerUserPresetDirectory() != PresetManager::getDefaultUserPresetDirectory(), "the folders differ");
+    root.deleteRecursively();
+}
+
 void testUserPresets()
 {
     const auto folder = juce::File::getSpecialLocation (juce::File::tempDirectory)
@@ -3390,9 +3407,9 @@ void testUserPresets()
         auto& presets = p.getPresetManager();
 
        #if JUCE_MAC
-        const juce::String expectedFolder = "/Library/Audio/Presets/Vahap Labs/Ejder";
+        const juce::String expectedFolder = "/Library/Audio/Presets/Asynced Labs/Ejder";
        #else
-        const juce::String expectedFolder = "/Vahap Labs/Ejder/Presets";
+        const juce::String expectedFolder = "/Asynced Labs/Ejder/Presets";
        #endif
         expect (PresetManager::getDefaultUserPresetDirectory().getFullPathName().replaceCharacter ('\\', '/').endsWith (expectedFolder), "default user preset folder");
         expect (presets.getUserPresetDirectory() == PresetManager::getDefaultUserPresetDirectory(), "a new manager points at the default folder");
@@ -4447,6 +4464,7 @@ const Test allTests[] = {
     { "structure: copy, reset and swap bands", testBandHelpers },
     { "modulation: routing helpers and read-outs", testModulationHelpers },
     { "presets: factory bank", testFactoryPresets },
+    { "presets: from before the company was renamed", testFormerPresetFolder },
     { "presets: user presets in a temporary folder", testUserPresets },
     { "presets: A/B compare", testCompareAB },
     { "editor: view state, matrix, gestures and teardown", testEditor },

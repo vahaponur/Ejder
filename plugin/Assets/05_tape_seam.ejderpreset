@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<EjderPreset version="1" name="Tape Seam" category="Bus" author="Vahap Labs"
+<EjderPreset version="1" name="Tape Seam" category="Bus" author="Asynced Labs"
              description="A tape machine pushed just into the red: rounded transients and a low-end bump. Lower the mix for more punch.">
   <Parameters>
     <PARAM id="mix" value="85"/>

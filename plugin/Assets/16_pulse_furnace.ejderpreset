@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<EjderPreset version="1" name="Pulse Furnace" category="Motion" author="Vahap Labs"
+<EjderPreset version="1" name="Pulse Furnace" category="Motion" author="Asynced Labs"
              description="A square LFO switches the distortion in and out in eighth notes while sample-and-hold retunes the feedback on every step.">
   <Parameters>
     <PARAM id="num_bands" value="2"/>

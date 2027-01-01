@@ -147,16 +147,44 @@ PresetManager::~PresetManager()
     uiState.removeListener (this);
 }
 
-juce::File PresetManager::getDefaultUserPresetDirectory()
+namespace
+{
+juce::File presetDirectoryOf (const juce::String& company)
 {
    #if JUCE_MAC
     return juce::File::getSpecialLocation (juce::File::userHomeDirectory)
-        .getChildFile ("Library/Audio/Presets/Vahap Labs/Ejder");
+        .getChildFile ("Library/Audio/Presets").getChildFile (company).getChildFile ("Ejder");
    #else
     // Windows: %APPDATA%, Linux: ~/.config
     return juce::File::getSpecialLocation (juce::File::userApplicationDataDirectory)
-        .getChildFile ("Vahap Labs/Ejder/Presets");
+        .getChildFile (company).getChildFile ("Ejder/Presets");
    #endif
+}
+} // namespace
+
+juce::File PresetManager::getDefaultUserPresetDirectory()
+{
+    return presetDirectoryOf ("Asynced Labs");
+}
+
+juce::File PresetManager::getFormerUserPresetDirectory()
+{
+    return presetDirectoryOf ("Vahap Labs"); // the company name up to version 1.0.0
+}
+
+bool PresetManager::adoptFormerPresets (const juce::File& former, const juce::File& current)
+{
+    if (current.exists() || ! former.isDirectory())
+        return false;
+
+    // Copy beside the target and rename, so that two instances starting together never see half a folder.
+    const auto copy = current.getSiblingFile (current.getFileName() + " " + juce::Uuid().toString());
+
+    if (former.copyDirectoryTo (copy) && ! current.exists() && copy.moveFileTo (current))
+        return true;
+
+    copy.deleteRecursively();
+    return false;
 }
 
 juce::String PresetManager::makeLegalName (const juce::String& name)
@@ -232,6 +260,9 @@ void PresetManager::scanFactoryPresets()
 void PresetManager::scanUserPresets()
 {
     userPresets.clear();
+
+    if (userDirectory == getDefaultUserPresetDirectory())
+        adoptFormerPresets (getFormerUserPresetDirectory(), userDirectory);
 
     if (! userDirectory.isDirectory())
         return;

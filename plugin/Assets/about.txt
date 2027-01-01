@@ -1,2 +1,2 @@
-Ejder - multiband distortion by Vahap Labs.
+Ejder - multiband distortion by Asynced Labs.
 Files placed in this folder are embedded into the plugin as binary data (namespace EjderAssets).
