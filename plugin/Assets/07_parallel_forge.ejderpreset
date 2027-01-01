@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<EjderPreset version="1" name="Parallel Forge" category="Drums" author="Vahap Labs"
+             description="Parallel drum crush: hard-clipped and squeezed flat, then tucked in under the dry kit. The mix sets how much.">
+  <Parameters>
+    <PARAM id="in_gain" value="4"/>
+    <PARAM id="mix" value="32"/>
+    <PARAM id="band1_style" value="Hard Clip"/>
+    <PARAM id="band1_drive" value="72"/>
+    <PARAM id="band1_dyn" value="65"/>
+    <PARAM id="band1_tone_bass" value="2"/>
+    <PARAM id="band1_tone_presence" value="2"/>
+  </Parameters>
+</EjderPreset>

@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<EjderPreset version="1" name="Vocal Lantern" category="Vocals" author="Vahap Labs"
+             description="Vocal presence: steady console lows, a warm triode body, valve bite in the presence range and exciter air.">
+  <Parameters>
+    <PARAM id="quality" value="High (4x)"/>
+    <PARAM id="num_bands" value="4"/>
+    <PARAM id="xover1_freq" value="150"/>
+    <PARAM id="xover2_freq" value="1100"/>
+    <PARAM id="xover3_freq" value="5200"/>
+    <PARAM id="band1_style" value="Console"/>
+    <PARAM id="band1_drive" value="12"/>
+    <PARAM id="band1_dyn" value="10"/>
+    <PARAM id="band2_style" value="Soft Triode"/>
+    <PARAM id="band2_drive" value="24"/>
+    <PARAM id="band3_style" value="Warm Pentode"/>
+    <PARAM id="band3_drive" value="30"/>
+    <PARAM id="band3_dyn" value="20"/>
+    <PARAM id="band3_tone_presence" value="1.5"/>
+    <PARAM id="band3_level" value="-0.5"/>
+    <PARAM id="band4_style" value="Exciter"/>
+    <PARAM id="band4_drive" value="34"/>
+    <PARAM id="band4_mix" value="60"/>
+    <PARAM id="band4_level" value="-1"/>
+  </Parameters>
+</EjderPreset>

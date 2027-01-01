@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<EjderPreset version="1" name="Quiet Ember" category="Master" author="Vahap Labs"
+             description="One band of well-kept tape at low drive: a little density and a softer top for a mix bus or a master.">
+  <Parameters>
+    <PARAM id="quality" value="High (4x)"/>
+    <PARAM id="band1_style" value="Smooth Tape"/>
+    <PARAM id="band1_drive" value="18"/>
+  </Parameters>
+</EjderPreset>

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<EjderPreset version="1" name="Hearth Glow" category="Master" author="Vahap Labs"
+             description="Three gentle colours on a linear-phase split: iron for the lows, tape for the body, a single triode on top.">
+  <Parameters>
+    <PARAM id="quality" value="High (4x)"/>
+    <PARAM id="xover_mode" value="Linear Phase"/>
+    <PARAM id="num_bands" value="3"/>
+    <PARAM id="xover1_freq" value="140"/>
+    <PARAM id="xover2_freq" value="3200"/>
+    <PARAM id="band1_style" value="Transformer"/>
+    <PARAM id="band1_drive" value="22"/>
+    <PARAM id="band1_width" value="80"/>
+    <PARAM id="band2_style" value="Smooth Tape"/>
+    <PARAM id="band2_drive" value="16"/>
+    <PARAM id="band3_style" value="Soft Triode"/>
+    <PARAM id="band3_drive" value="14"/>
+  </Parameters>
+</EjderPreset>

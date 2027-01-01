@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<EjderPreset version="1" name="Scorched Earth" category="Destroy" author="Vahap Labs"
+             description="Nothing survives: a rectified sub, fuzz, a howling shredder in the middle, wavefolding and crushed bits on top.">
+  <Parameters>
+    <PARAM id="out_gain" value="0"/>
+    <PARAM id="num_bands" value="5"/>
+    <PARAM id="xover1_freq" value="90"/>
+    <PARAM id="xover2_freq" value="350"/>
+    <PARAM id="xover3_freq" value="1400"/>
+    <PARAM id="xover4_freq" value="5500"/>
+    <PARAM id="band1_style" value="Rectify"/>
+    <PARAM id="band1_drive" value="55"/>
+    <PARAM id="band1_mix" value="60"/>
+    <PARAM id="band1_width" value="0"/>
+    <PARAM id="band2_style" value="Fuzz"/>
+    <PARAM id="band2_drive" value="80"/>
+    <PARAM id="band2_level" value="-2"/>
+    <PARAM id="band3_style" value="Shred"/>
+    <PARAM id="band3_drive" value="80"/>
+    <PARAM id="band3_fb" value="40"/>
+    <PARAM id="band3_fb_freq" value="220"/>
+    <PARAM id="band3_level" value="-4"/>
+    <PARAM id="band4_style" value="Sine Fold"/>
+    <PARAM id="band4_drive" value="55"/>
+    <PARAM id="band4_level" value="-3"/>
+    <PARAM id="band5_style" value="Bit Crush"/>
+    <PARAM id="band5_drive" value="40"/>
+    <PARAM id="band5_level" value="-4"/>
+    <PARAM id="lfo1_shape" value="Drift"/>
+    <PARAM id="lfo1_rate" value="0.3"/>
+    <PARAM id="mod1_src" value="LFO 1"/>
+    <PARAM id="mod1_dst" value="Band 3 Feedback Freq"/>
+    <PARAM id="mod1_depth" value="6"/>
+  </Parameters>
+</EjderPreset>

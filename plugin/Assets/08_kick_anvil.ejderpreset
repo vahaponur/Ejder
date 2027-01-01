@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<EjderPreset version="1" name="Kick Anvil" category="Drums" author="Vahap Labs"
+             description="For kick and low drums: iron weight in the sub, a gated and tightened middle, an op-amp click on top.">
+  <Parameters>
+    <PARAM id="num_bands" value="3"/>
+    <PARAM id="xover1_freq" value="95"/>
+    <PARAM id="xover2_freq" value="2400"/>
+    <PARAM id="band1_style" value="Transformer"/>
+    <PARAM id="band1_drive" value="48"/>
+    <PARAM id="band1_tone_bass" value="1.5"/>
+    <PARAM id="band1_level" value="1"/>
+    <PARAM id="band2_style" value="Soft Clip"/>
+    <PARAM id="band2_drive" value="22"/>
+    <PARAM id="band2_dyn" value="-25"/>
+    <PARAM id="band3_style" value="Op-Amp"/>
+    <PARAM id="band3_drive" value="38"/>
+    <PARAM id="band3_tone_presence" value="2"/>
+    <PARAM id="band3_level" value="-1.5"/>
+  </Parameters>
+</EjderPreset>

@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<EjderPreset version="1" name="Pulse Furnace" category="Motion" author="Vahap Labs"
+             description="A square LFO switches the distortion in and out in eighth notes while sample-and-hold retunes the feedback on every step.">
+  <Parameters>
+    <PARAM id="num_bands" value="2"/>
+    <PARAM id="xover1_freq" value="300"/>
+    <PARAM id="band1_style" value="Console"/>
+    <PARAM id="band1_drive" value="15"/>
+    <PARAM id="band2_style" value="Crunch Amp"/>
+    <PARAM id="band2_drive" value="75"/>
+    <PARAM id="band2_mix" value="50"/>
+    <PARAM id="band2_fb" value="38"/>
+    <PARAM id="band2_fb_freq" value="700"/>
+    <PARAM id="band2_level" value="-2"/>
+    <PARAM id="lfo1_shape" value="Square"/>
+    <PARAM id="lfo1_sync" value="1"/>
+    <PARAM id="lfo1_div" value="1/8"/>
+    <PARAM id="lfo2_shape" value="S&amp;H"/>
+    <PARAM id="lfo2_sync" value="1"/>
+    <PARAM id="lfo2_div" value="1/8"/>
+    <PARAM id="mod1_src" value="LFO 1"/>
+    <PARAM id="mod1_dst" value="Band 2 Mix"/>
+    <PARAM id="mod1_depth" value="50"/>
+    <PARAM id="mod2_src" value="LFO 2"/>
+    <PARAM id="mod2_dst" value="Band 2 Feedback Freq"/>
+    <PARAM id="mod2_depth" value="12"/>
+  </Parameters>
+</EjderPreset>

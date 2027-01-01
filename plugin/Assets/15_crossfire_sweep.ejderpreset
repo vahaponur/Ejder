@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<EjderPreset version="1" name="Crossfire Sweep" category="Motion" author="Vahap Labs"
+             description="Both crossovers wander in tempo, so the distorted middle band travels up and down the spectrum.">
+  <Parameters>
+    <PARAM id="xover_slope" value="12 dB/oct"/>
+    <PARAM id="num_bands" value="3"/>
+    <PARAM id="xover1_freq" value="220"/>
+    <PARAM id="xover2_freq" value="1800"/>
+    <PARAM id="band1_style" value="Smooth Tape"/>
+    <PARAM id="band1_drive" value="18"/>
+    <PARAM id="band2_style" value="Diode"/>
+    <PARAM id="band2_drive" value="60"/>
+    <PARAM id="band2_tone_mid" value="1"/>
+    <PARAM id="band2_level" value="-1"/>
+    <PARAM id="band3_style" value="Worn Tape"/>
+    <PARAM id="band3_drive" value="28"/>
+    <PARAM id="lfo1_shape" value="Sine"/>
+    <PARAM id="lfo1_sync" value="1"/>
+    <PARAM id="lfo1_div" value="2 bars"/>
+    <PARAM id="lfo2_shape" value="Triangle"/>
+    <PARAM id="lfo2_sync" value="1"/>
+    <PARAM id="lfo2_div" value="1/2."/>
+    <PARAM id="lfo2_phase" value="90"/>
+    <PARAM id="mod1_src" value="LFO 1"/>
+    <PARAM id="mod1_dst" value="Crossover 2"/>
+    <PARAM id="mod1_depth" value="14"/>
+    <PARAM id="mod2_src" value="LFO 2"/>
+    <PARAM id="mod2_dst" value="Crossover 1"/>
+    <PARAM id="mod2_depth" value="8"/>
+  </Parameters>
+</EjderPreset>

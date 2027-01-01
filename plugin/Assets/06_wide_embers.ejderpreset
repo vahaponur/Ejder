@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<EjderPreset version="1" name="Wide Embers" category="Bus" author="Vahap Labs"
+             description="Mono-safe lows, a warm centre and saturated highs pushed out to the sides.">
+  <Parameters>
+    <PARAM id="num_bands" value="3"/>
+    <PARAM id="xover1_freq" value="160"/>
+    <PARAM id="xover2_freq" value="4500"/>
+    <PARAM id="band1_style" value="Console"/>
+    <PARAM id="band1_drive" value="15"/>
+    <PARAM id="band1_width" value="0"/>
+    <PARAM id="band2_style" value="Soft Triode"/>
+    <PARAM id="band2_drive" value="25"/>
+    <PARAM id="band3_style" value="Warm Pentode"/>
+    <PARAM id="band3_drive" value="30"/>
+    <PARAM id="band3_width" value="150"/>
+    <PARAM id="band3_tone_treble" value="1"/>
+    <PARAM id="band3_level" value="-1"/>
+  </Parameters>
+</EjderPreset>

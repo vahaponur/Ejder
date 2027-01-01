@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<EjderPreset version="1" name="Lead Flame" category="Guitar" author="Vahap Labs"
+             description="Guitar lead: a tight clean-amp low end under a high-gain stack with long sustain. The gate keeps it quiet between phrases.">
+  <Parameters>
+    <PARAM id="quality" value="High (4x)"/>
+    <PARAM id="num_bands" value="2"/>
+    <PARAM id="xover1_freq" value="130"/>
+    <PARAM id="band1_style" value="Clean Amp"/>
+    <PARAM id="band1_drive" value="25"/>
+    <PARAM id="band1_dyn" value="10"/>
+    <PARAM id="band2_style" value="Lead Amp"/>
+    <PARAM id="band2_drive" value="85"/>
+    <PARAM id="band2_dyn" value="-20"/>
+    <PARAM id="band2_tone_bass" value="-1"/>
+    <PARAM id="band2_tone_mid" value="2"/>
+    <PARAM id="band2_tone_presence" value="1.5"/>
+    <PARAM id="band2_level" value="-1"/>
+  </Parameters>
+</EjderPreset>

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<EjderPreset version="1" name="Polished Scales" category="Master" author="Vahap Labs"
+             description="Enhancer: weight below 110 Hz, a firmer low midrange and a touch of air above 7 kHz. The upper mids pass untouched.">
+  <Parameters>
+    <PARAM id="quality" value="High (4x)"/>
+    <PARAM id="xover_slope" value="12 dB/oct"/>
+    <PARAM id="num_bands" value="4"/>
+    <PARAM id="xover1_freq" value="110"/>
+    <PARAM id="xover2_freq" value="900"/>
+    <PARAM id="xover3_freq" value="7000"/>
+    <PARAM id="band1_style" value="Warmth"/>
+    <PARAM id="band1_drive" value="30"/>
+    <PARAM id="band1_mix" value="60"/>
+    <PARAM id="band2_style" value="Console"/>
+    <PARAM id="band2_drive" value="20"/>
+    <PARAM id="band3_style" value="Soft Clip"/>
+    <PARAM id="band3_drive" value="0"/>
+    <PARAM id="band4_style" value="Exciter"/>
+    <PARAM id="band4_drive" value="28"/>
+    <PARAM id="band4_mix" value="50"/>
+    <PARAM id="band4_level" value="-0.5"/>
+  </Parameters>
+</EjderPreset>

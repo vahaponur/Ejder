@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<EjderPreset version="1" name="Sub Furnace" category="Bass" author="Vahap Labs"
+             description="Makes a sub audible on small speakers: low-order harmonics of the bottom octaves and a mild diode bite above.">
+  <Parameters>
+    <PARAM id="num_bands" value="2"/>
+    <PARAM id="xover1_freq" value="170"/>
+    <PARAM id="band1_style" value="Warmth"/>
+    <PARAM id="band1_drive" value="55"/>
+    <PARAM id="band1_mix" value="70"/>
+    <PARAM id="band1_level" value="0.5"/>
+    <PARAM id="band2_style" value="Diode"/>
+    <PARAM id="band2_drive" value="28"/>
+    <PARAM id="band2_mix" value="45"/>
+  </Parameters>
+</EjderPreset>

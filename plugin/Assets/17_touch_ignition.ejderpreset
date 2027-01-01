@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<EjderPreset version="1" name="Touch Ignition" category="Motion" author="Vahap Labs"
+             description="Play harder, burn hotter: an envelope follower opens the drive and the presence of the upper band, so quiet notes stay clean.">
+  <Parameters>
+    <PARAM id="num_bands" value="2"/>
+    <PARAM id="xover1_freq" value="200"/>
+    <PARAM id="band1_style" value="Soft Triode"/>
+    <PARAM id="band1_drive" value="12"/>
+    <PARAM id="band2_style" value="Hot Stack"/>
+    <PARAM id="band2_drive" value="12"/>
+    <PARAM id="band2_level" value="-1"/>
+    <PARAM id="env1_source" value="Input"/>
+    <PARAM id="env1_attack" value="8"/>
+    <PARAM id="env1_release" value="220"/>
+    <PARAM id="env1_sens" value="6"/>
+    <PARAM id="mod1_src" value="ENV 1"/>
+    <PARAM id="mod1_dst" value="Band 2 Drive"/>
+    <PARAM id="mod1_depth" value="60"/>
+    <PARAM id="mod2_src" value="ENV 1"/>
+    <PARAM id="mod2_dst" value="Band 2 Tone Presence"/>
+    <PARAM id="mod2_depth" value="15"/>
+  </Parameters>
+</EjderPreset>

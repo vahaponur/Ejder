@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<EjderPreset version="1" name="Paper Radio" category="Vocals" author="Vahap Labs"
+             description="A voice through a small speaker: lows and highs are muted, the middle is clipped by an op-amp and squashed.">
+  <Parameters>
+    <PARAM id="xover_slope" value="48 dB/oct"/>
+    <PARAM id="num_bands" value="3"/>
+    <PARAM id="xover1_freq" value="380"/>
+    <PARAM id="xover2_freq" value="3400"/>
+    <PARAM id="band1_mute" value="1"/>
+    <PARAM id="band2_style" value="Op-Amp"/>
+    <PARAM id="band2_drive" value="62"/>
+    <PARAM id="band2_dyn" value="35"/>
+    <PARAM id="band2_tone_mid" value="3"/>
+    <PARAM id="band2_level" value="-0.5"/>
+    <PARAM id="band3_mute" value="1"/>
+  </Parameters>
+</EjderPreset>

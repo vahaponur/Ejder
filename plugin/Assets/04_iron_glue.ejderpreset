@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<EjderPreset version="1" name="Iron Glue" category="Bus" author="Vahap Labs"
+             description="Bus glue: transformer lows and console colour above, both leaning into gentle compression.">
+  <Parameters>
+    <PARAM id="num_bands" value="2"/>
+    <PARAM id="xover1_freq" value="180"/>
+    <PARAM id="band1_style" value="Transformer"/>
+    <PARAM id="band1_drive" value="30"/>
+    <PARAM id="band1_dyn" value="20"/>
+    <PARAM id="band2_style" value="Console"/>
+    <PARAM id="band2_drive" value="34"/>
+    <PARAM id="band2_dyn" value="30"/>
+  </Parameters>
+</EjderPreset>

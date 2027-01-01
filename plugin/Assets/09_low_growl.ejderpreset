@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<EjderPreset version="1" name="Low Growl" category="Bass" author="Vahap Labs"
+             description="Bass growl: a clean mono sub, a snarling valve stack in the low mids and a fuzzy edge blended in above.">
+  <Parameters>
+    <PARAM id="num_bands" value="3"/>
+    <PARAM id="xover1_freq" value="120"/>
+    <PARAM id="xover2_freq" value="950"/>
+    <PARAM id="band1_style" value="Soft Triode"/>
+    <PARAM id="band1_drive" value="10"/>
+    <PARAM id="band1_width" value="0"/>
+    <PARAM id="band2_style" value="Hot Stack"/>
+    <PARAM id="band2_drive" value="58"/>
+    <PARAM id="band2_dyn" value="25"/>
+    <PARAM id="band2_tone_mid" value="2"/>
+    <PARAM id="band2_level" value="-1"/>
+    <PARAM id="band3_style" value="Fuzz"/>
+    <PARAM id="band3_drive" value="78"/>
+    <PARAM id="band3_mix" value="55"/>
+    <PARAM id="band3_tone_treble" value="-2"/>
+    <PARAM id="band3_level" value="-3"/>
+  </Parameters>
+</EjderPreset>

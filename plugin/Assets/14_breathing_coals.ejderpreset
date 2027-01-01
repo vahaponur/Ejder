@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<EjderPreset version="1" name="Breathing Coals" category="Motion" author="Vahap Labs"
+             description="The drive of the upper band swells and fades once per bar while it drifts slowly across the stereo field. Follows the host tempo.">
+  <Parameters>
+    <PARAM id="num_bands" value="2"/>
+    <PARAM id="xover1_freq" value="260"/>
+    <PARAM id="band1_style" value="Transformer"/>
+    <PARAM id="band1_drive" value="20"/>
+    <PARAM id="band2_style" value="Warm Pentode"/>
+    <PARAM id="band2_drive" value="38"/>
+    <PARAM id="band2_tone_treble" value="1"/>
+    <PARAM id="lfo1_shape" value="Sine"/>
+    <PARAM id="lfo1_sync" value="1"/>
+    <PARAM id="lfo1_div" value="1 bar"/>
+    <PARAM id="lfo2_shape" value="Triangle"/>
+    <PARAM id="lfo2_sync" value="1"/>
+    <PARAM id="lfo2_div" value="2 bars"/>
+    <PARAM id="mod1_src" value="LFO 1"/>
+    <PARAM id="mod1_dst" value="Band 2 Drive"/>
+    <PARAM id="mod1_depth" value="30"/>
+    <PARAM id="mod2_src" value="LFO 2"/>
+    <PARAM id="mod2_dst" value="Band 2 Pan"/>
+    <PARAM id="mod2_depth" value="12"/>
+  </Parameters>
+</EjderPreset>
