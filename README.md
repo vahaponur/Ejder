@@ -31,22 +31,42 @@ Ejder splits your sound into up to 6 frequency bands and gives each one its own 
 
 | System | File | Status |
 | --- | --- | --- |
-| macOS 11 or newer, Apple Silicon and Intel | `Ejder-<version>-macOS-universal.zip` | Passes the automatic tests on both kinds of Mac. Not yet tried by hand in a DAW |
-| Windows 10 or newer, 64-bit | `Ejder-<version>-Windows-x64.zip` | New. Passes the automatic tests. Not yet tried by hand in a DAW |
+| macOS 11 or newer, Apple Silicon and Intel | `Ejder-<version>-macOS-installer.pkg` | Passes the automatic tests on both kinds of Mac. Not yet tried by hand in a DAW |
+| Windows 10 or newer, 64-bit | `Ejder-<version>-Windows-installer.exe` | New. Passes the automatic tests. Not yet tried by hand in a DAW |
 | Linux, 64-bit (x86-64, glibc 2.35 or newer) | `Ejder-<version>-Linux-x64.tar.gz` | New. Passes the automatic tests. Not yet tried by hand in a DAW |
 
-Every file contains the VST3 and the standalone app. The macOS file also contains the Audio Unit.
+The installers put the plugin in the right place. The `.zip` files on the same page are for installing by hand.
 
 ## Install
 
-Unpack the file, then follow the steps for your system. The same steps are in the `INSTALL.txt` inside.
-
-The downloads are not signed with a paid Apple or Microsoft certificate, so your system will warn you the first time.
-
 **macOS**
 
-1. Copy `Ejder.vst3` to `~/Library/Audio/Plug-Ins/VST3/`. For Logic and GarageBand, copy `Ejder.component` to `~/Library/Audio/Plug-Ins/Components/`. In Finder, **Go > Go to Folder** takes you there.
-2. macOS blocks the files because they were downloaded. Open Terminal and run the line for each file you copied:
+1. Download `Ejder-<version>-macOS-installer.pkg` and double-click it. macOS says that it was not opened. Click **Done**.
+2. Open **System Settings > Privacy & Security**, scroll down and click **Open Anyway** next to the name of the file. Enter your Mac password.
+3. In the installer, click **Continue** and **Install**.
+
+**Windows**
+
+1. Download `Ejder-<version>-Windows-installer.exe` and double-click it.
+2. If you see "Windows protected your PC", click **More info** and **Run anyway**. Then allow the installer to make changes.
+3. Click **Install**, then **Finish**.
+
+**Linux**
+
+1. Unpack `Ejder-<version>-Linux-x64.tar.gz` and copy the whole `Ejder.vst3` folder to `~/.vst3/`.
+2. The `Ejder` file is the standalone app and runs from any folder.
+
+Then open your music program and look for **Ejder** by **Asynced Labs**. If it is not in the list yet, rescan plugins in the settings of your music program.
+
+> **Why does my system warn me?** The files are not signed with a paid Apple or Microsoft certificate. The warning appears once, when you open the installer. Nothing has to be typed into Terminal.
+
+<details>
+<summary><b>Install by hand, without the installer</b></summary>
+
+**macOS:** unpack `Ejder-<version>-macOS-universal.zip`. In Finder, **Go > Go to Folder** opens a folder by its path.
+
+1. Copy `Ejder.vst3` to `~/Library/Audio/Plug-Ins/VST3/`. For Logic Pro and GarageBand, copy `Ejder.component` to `~/Library/Audio/Plug-Ins/Components/`. `Ejder.app` is the standalone app. It works on the live sound from your audio input, so macOS asks for permission to use the microphone. You do not need it if you use a music program.
+2. macOS blocks files that were downloaded and copied by hand. Run the line for each file you copied in Terminal:
 
    ```bash
    xattr -dr com.apple.quarantine ~/Library/Audio/Plug-Ins/VST3/Ejder.vst3
@@ -56,19 +76,13 @@ The downloads are not signed with a paid Apple or Microsoft certificate, so your
    xattr -dr com.apple.quarantine ~/Library/Audio/Plug-Ins/Components/Ejder.component
    ```
 
-3. To use the standalone app, put `Ejder.app` in Applications and run `xattr -dr com.apple.quarantine /Applications/Ejder.app`.
+   ```bash
+   xattr -dr com.apple.quarantine /Applications/Ejder.app
+   ```
 
-**Windows**
+**Windows:** unpack `Ejder-<version>-Windows-x64.zip` and copy the whole `Ejder.vst3` folder to `C:\Program Files\Common Files\VST3\`. `Ejder.exe` is the standalone app and runs from any folder.
 
-1. Copy the whole `Ejder.vst3` folder to `C:\Program Files\Common Files\VST3\`.
-2. `Ejder.exe` is the standalone app and runs from any folder. If Windows shows a warning, choose **More info > Run anyway**.
-
-**Linux**
-
-1. Copy the whole `Ejder.vst3` folder to `~/.vst3/`.
-2. The `Ejder` file is the standalone app and runs from any folder.
-
-Then **rescan plugins in your DAW**.
+</details>
 
 ## Where the downloads come from
 

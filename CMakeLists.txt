@@ -6,7 +6,7 @@ set(CMAKE_OSX_DEPLOYMENT_TARGET "11.0" CACHE STRING "Minimum macOS version")
 # Windows: link the C++ runtime statically, so that nobody has to install a redistributable.
 set(CMAKE_MSVC_RUNTIME_LIBRARY "MultiThreaded$<$<CONFIG:Debug>:Debug>")
 
-project(Ejder VERSION 1.0.1 LANGUAGES C CXX)
+project(Ejder VERSION 1.0.2 LANGUAGES C CXX)
 
 if(MSVC AND NOT CMAKE_CXX_COMPILER_ID MATCHES "Clang")
     message(FATAL_ERROR "Ejder uses Clang / GCC language extensions. On Windows, configure with clang-cl (see README).")

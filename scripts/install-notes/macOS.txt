@@ -1,9 +1,13 @@
 Ejder: macOS 11 or newer (Apple Silicon and Intel)
 
+The easy way is Ejder-...-macOS-installer.pkg from the same download page. These steps are for
+installing by hand.
+
 1. Copy what you need into your own Library folder (Finder: Go > Go to Folder):
      Ejder.vst3       ->  ~/Library/Audio/Plug-Ins/VST3/
      Ejder.component  ->  ~/Library/Audio/Plug-Ins/Components/     (Logic, GarageBand)
-   Ejder.app is the standalone app. Put it in Applications.
+   Ejder.app is the standalone app. It works on the live sound from your audio input, so macOS asks
+   for permission to use the microphone. You do not need it if you use a music program.
 
 2. This build is not notarized by Apple, so macOS blocks it after a download.
    Open Terminal and run the line for each file you copied:

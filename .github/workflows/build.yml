@@ -143,6 +143,15 @@ jobs:
         if: runner.os == 'macOS'
         run: ./scripts/ci-auval.sh dist/Ejder-*.zip
 
+      # Installs over what the step before has installed, so this also tests an update.
+      - name: Run the installer and check what it installs
+        if: runner.os != 'Linux'
+        env:
+          LABEL: ${{ matrix.label }}
+        run: |
+          installer="$(ls dist/*-installer.pkg dist/*-installer.exe 2>/dev/null || true)"
+          ./scripts/check-installer.sh "$installer" dist/Ejder-*-"$LABEL" effect Ejder
+
       - name: Upload the download
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
@@ -150,6 +159,8 @@ jobs:
           path: |
             dist/*.zip
             dist/*.tar.gz
+            dist/*-installer.pkg
+            dist/*-installer.exe
             dist/*.sha256
           if-no-files-found: error
           compression-level: 0
@@ -189,6 +200,11 @@ jobs:
           cmake --build build --parallel 4
           ctest --test-dir build --output-on-failure
 
+      - name: Run the installer and check what it installs
+        run: |
+          ditto -x -k dist/Ejder-*.zip "$RUNNER_TEMP/unpacked"
+          ./scripts/check-installer.sh dist/*-installer.pkg "$RUNNER_TEMP"/unpacked/* effect Ejder
+
   # Signs a public statement that ties each download to this repository, commit and workflow run.
   # Anyone can check it with: gh attestation verify <file> --repo <owner>/<repository>
   provenance:
@@ -214,6 +230,8 @@ jobs:
           subject-path: |
             dist/*.zip
             dist/*.tar.gz
+            dist/*-installer.pkg
+            dist/*-installer.exe
 
   # Only for version tags, and only after everything above has passed.
   release:
@@ -255,5 +273,5 @@ jobs:
             echo
             echo "Built from commit $GITHUB_SHA by [this workflow run]($GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID)."
           } > ../notes.md
-          gh release create "$GITHUB_REF_NAME" ./*.zip ./*.tar.gz SHA256SUMS.txt \
+          gh release create "$GITHUB_REF_NAME" ./*-installer.pkg ./*-installer.exe ./*.zip ./*.tar.gz SHA256SUMS.txt \
             --repo "$GITHUB_REPOSITORY" --verify-tag --title "Ejder ${GITHUB_REF_NAME#v}" --notes-file ../notes.md
