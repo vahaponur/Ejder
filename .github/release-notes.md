@@ -12,7 +12,7 @@
 **İmza:** dosyalar Apple ya da Microsoft sertifikasıyla imzalı değildir (macOS'ta yalnızca ad-hoc imza var, notarization yok). Sistem ilk açılışta uyarır; `INSTALL.txt` ne yapılacağını anlatır.
 *Not signed with an Apple or Microsoft certificate (ad-hoc signature on macOS, not notarized), so your system will warn you the first time.*
 
-**Deneme durumu:** her platformda GitHub Actions'ta birim testlerinden ve pluginval'den (en sıkı seviye), macOS'ta ayrıca `auval`'dan geçti. Windows ve Linux sürümleri yenidir: gerçek bir DAW'da henüz denenmedi. Sorun görürsen [Issues](https://github.com/vahaponur/Ejder/issues) sayfasına yaz.
-*Passed the unit tests and pluginval (strictest level) on every platform, plus `auval` on macOS. The Windows and Linux versions are new and have not been tried in a real DAW yet. Please report problems under [Issues](https://github.com/vahaponur/Ejder/issues).*
+**Deneme durumu:** her platformda GitHub Actions'ta birim testlerinden ve pluginval'den (en sıkı seviye), macOS'ta ayrıca `auval`'dan geçti. Hiçbiri henüz gerçek bir DAW'da elle denenmedi; Windows ve Linux sürümleri ayrıca daha yenidir. Sorun görürsen [Issues](https://github.com/vahaponur/Ejder/issues) sayfasına yaz.
+*Passed the unit tests and pluginval (strictest level) on every platform, plus `auval` on macOS. None of them has been tried by hand in a real DAW yet, and the Windows and Linux versions are newer still. Please report problems under [Issues](https://github.com/vahaponur/Ejder/issues).*
 
 **Dosya gerçekten buradan mı? / Is the file genuine?** `gh attestation verify <file> --repo vahaponur/Ejder`
