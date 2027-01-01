@@ -27,7 +27,7 @@ Ejder splits your sound into up to 6 frequency bands and gives each one its own 
 
 ## Download
 
-Get the latest version from the [Releases page](../../releases/latest).
+**[Download the latest version](../../releases/latest)**
 
 | System | File | Status |
 | --- | --- | --- |
