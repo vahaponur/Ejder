@@ -1,24 +1,59 @@
 # Ejder
 
-Vahap Labs — 6 bantlı multiband saturation / distortion (VST3 + AU, macOS / Apple Silicon).
+Vahap Labs — 6 bantlı multiband saturation / distortion (VST3, Audio Unit, Standalone; macOS, Windows, Linux).
+Herkese ücretsiz, açık kaynak. *Free and open source; English install notes are in every download.*
+
+[![Build](https://github.com/vahaponur/Ejder/actions/workflows/build.yml/badge.svg?branch=main)](https://github.com/vahaponur/Ejder/actions/workflows/build.yml)
 
 Sinyali 1–6 banda böler, her banda 25 distortion stilinden birini uygular; bant başına dynamics, tone,
 feedback, pan/width ve her şeyi oynatan bir modülasyon sistemi vardır.
 
-## Kurulum
+## İndir
 
-Gerekenler: Apple Silicon Mac (macOS 11 veya üstü), Xcode Command Line Tools, CMake, Ninja.
+**[Son sürümü indir](https://github.com/vahaponur/Ejder/releases/latest)**, arşivi aç, içindeki `INSTALL.txt`'yi izle.
+
+| Sistem | Dosya | Formatlar |
+|---|---|---|
+| macOS 11 veya üstü, Apple Silicon ve Intel | `Ejder-<sürüm>-macOS-universal.zip` | VST3, Audio Unit, Standalone |
+| Windows 10 veya üstü, 64 bit | `Ejder-<sürüm>-Windows-x64.zip` | VST3, Standalone |
+| Linux, x86-64, glibc 2.35 veya üstü | `Ejder-<sürüm>-Linux-x64.tar.gz` | VST3, Standalone |
+
+**İmzalama:** dosyalar Apple ya da Microsoft sertifikasıyla imzalı değildir; macOS'ta yalnızca ad-hoc imza
+vardır, notarization yoktur. Bu yüzden sistem ilk açılışta uyarır. macOS'ta kopyaladıktan sonra:
+
+```bash
+xattr -dr com.apple.quarantine ~/Library/Audio/Plug-Ins/VST3/Ejder.vst3
+```
+
+**Olmayanlar:** AAX (Pro Tools), VST2, CLAP, LV2, ARM Windows / ARM Linux ve kurulum programı (installer).
+
+**Dosyalar nereden geliyor?** Hepsi bu depodaki koddan [GitHub Actions](https://github.com/vahaponur/Ejder/actions/workflows/build.yml)
+üzerinde derlenir, test edilir ve paketlenir; `BUILD-INFO.txt` hangi commit'ten çıktığını yazar. Kendin doğrula:
+
+```bash
+gh attestation verify <indirilen-dosya> --repo vahaponur/Ejder
+```
+
+## Kaynaktan derleme
+
+macOS'ta gerekenler: macOS 11 veya üstü, Xcode Command Line Tools, CMake, Ninja.
 
 ```bash
 ./scripts/build.sh --test    # derler, birim testlerini çalıştırır
-./scripts/install.sh         # aşağıdaki plug-in klasörlerine kopyalar
+./scripts/install.sh         # kullanıcının plug-in klasörlerine kopyalar
 ./scripts/validate.sh        # pluginval + auval
 ```
 
-- `~/Library/Audio/Plug-Ins/VST3/Ejder.vst3`
-- `~/Library/Audio/Plug-Ins/Components/Ejder.component`
-
 Live'da görünmüyorsa: Ayarlar → Plug-Ins → "Rescan".
+
+Windows (Visual Studio 2022 ve "C++ Clang tools" bileşeni) ve Linux (clang; paket listesi
+[build.yml](.github/workflows/build.yml) içinde):
+
+```bash
+cmake -B build -A x64 -T ClangCL                                       # Windows
+cmake -B build -DCMAKE_BUILD_TYPE=Release -DCMAKE_C_COMPILER=clang -DCMAKE_CXX_COMPILER=clang++   # Linux
+cmake --build build --config Release --parallel 4
+```
 
 **Bağımlılıklar** depoya dahil değildir:
 - JUCE 8.0.15: `third_party/JUCE` klasöründe varsa oradaki kullanılır, yoksa CMake GitHub'dan indirir. Başka
@@ -67,7 +102,8 @@ Host'a otomatik bildirilir; sadece crossover modu, kalite ve örnekleme hızına
 - Bir kaynağın başlık satırını tutup herhangi bir düğmenin veya crossover çizgisinin üstüne **sürükle-bırak**: yönlendirme oluşur.
 - SOURCES: 6 kaynak, canlı skoplarıyla. MATRIX: 16 yönlendirmenin listesi (kaynak, hedef, derinlik, sil).
 
-**Presetler**: üst çubuktaki menü. Kendi presetlerin `~/Library/Audio/Presets/Vahap Labs/Ejder/` altına kaydedilir.
+**Presetler**: üst çubuktaki menü. Kendi presetlerin `~/Library/Audio/Presets/Vahap Labs/Ejder/` altına kaydedilir
+(Windows: `%APPDATA%\Vahap Labs\Ejder\Presets`, Linux: `~/.config/Vahap Labs/Ejder/Presets`).
 
 ## Bilmen gerekenler
 
@@ -87,6 +123,11 @@ Host'a otomatik bildirilir; sadece crossover modu, kalite ve örnekleme hızına
 - Plugin katmanı öz-testi 26/26; pluginval (en sıkı seviye) VST3 ve AU; `auval` geçiyor.
 - Sayısal ölçümler: nötr ayarda bit-şeffaf, gecikme tam, seviye telafisi analog stillerde ±0,16 dB,
   aliasing her kalite adımında en az 10 dB düşüyor.
+- **GitHub Actions** her değişiklikte macOS (Apple Silicon ve Intel), Windows ve Linux'ta derler, birim
+  testlerini, plugin katmanı öz-testini ve pluginval'i çalıştırır; macOS'ta ayrıca `auval`.
+- **Windows ve Linux sürümleri yenidir:** otomatik testlerden geçer, gerçek bir DAW'da henüz denenmedi. Apple'ın
+  Accelerate kütüphanesi yerine `core/portable` kullanılır: aynı sonuç (float hassasiyetinde), biraz daha çok CPU.
+  Yukarıdaki CPU ve doğruluk sayıları Mac'te ölçüldü.
 - **Kulakla test edilmedi.** Stillerin karakteri ölçümle (harmonik bozulma eğrileri, frekans yanıtı, seviye)
   ayarlandı; son söz senin kulağında.
 
@@ -97,7 +138,7 @@ core/      JUCE'suz DSP kütüphanesi (namespace ejder) + testler
 plugin/    JUCE işlemci ve arayüz, fabrika presetleri (plugin/Assets)
 tools/     komut satırı araçları: snapshot (arayüzü PNG'ye çizer), processor_check
 docs/      ARCHITECTURE.md — tasarım ve şartname
-scripts/   build / install / validate
+scripts/   build / install / validate / package (GitHub Actions da aynı package.sh'i kullanır)
 ```
 
 ## Lisans

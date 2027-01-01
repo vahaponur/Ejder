@@ -3379,7 +3379,12 @@ void testUserPresets()
         EjderAudioProcessor p;
         auto& presets = p.getPresetManager();
 
-        expect (PresetManager::getDefaultUserPresetDirectory().getFullPathName().endsWith ("/Library/Audio/Presets/Vahap Labs/Ejder"), "default user preset folder");
+       #if JUCE_MAC
+        const juce::String expectedFolder = "/Library/Audio/Presets/Vahap Labs/Ejder";
+       #else
+        const juce::String expectedFolder = "/Vahap Labs/Ejder/Presets";
+       #endif
+        expect (PresetManager::getDefaultUserPresetDirectory().getFullPathName().replaceCharacter ('\\', '/').endsWith (expectedFolder), "default user preset folder");
         expect (presets.getUserPresetDirectory() == PresetManager::getDefaultUserPresetDirectory(), "a new manager points at the default folder");
 
         presets.setUserPresetDirectory (folder);
@@ -3774,7 +3779,7 @@ void testRealtimeSafety()
     }
     else
     {
-        note ("sanitizer build: the scenario ran, but heap operations and locks cannot be counted");
+        note ("the scenario ran, but in this build heap operations and locks cannot be counted");
     }
 
     expect (blocksDone.load() >= 600 && edits > 100, "the test ran: " + juce::String (blocksDone.load()) + " blocks, " + juce::String (edits) + " edits");

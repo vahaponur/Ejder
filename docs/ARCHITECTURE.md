@@ -1,6 +1,6 @@
 # Ejder — architecture and specification
 
-Ejder ("the dragon") is a multiband distortion / saturation plugin (VST3 + AU, macOS/arm64) by
+Ejder ("the dragon") is a multiband distortion / saturation plugin (VST3 + AU + Standalone; macOS, Windows, Linux) by
 Vahap Labs: up to six frequency bands, each with its own distortion style (25 of them, from
 gentle tube and tape colour to wavefolding and bit crushing), drive, feedback, dynamics, tone,
 level, pan and width; minimum-phase or linear-phase crossovers; oversampling up to 8x; and a
@@ -20,6 +20,7 @@ Ejder/
   docs/ARCHITECTURE.md      this file
   core/                     pure C++20 DSP library (namespace ejder), NO JUCE
     include/ejder/*.h       public headers
+    portable/               the vDSP / vForce functions the core uses, in plain C++, for systems without Accelerate
     src/*.cpp               shared basics, always built (FFT.cpp)
     src/<module>/*.cpp      one folder per module
     stub/EngineStub.cpp     pass-through engine, used with -DEJDER_STUB_ENGINE=ON
