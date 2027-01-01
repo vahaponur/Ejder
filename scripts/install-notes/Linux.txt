@@ -1,0 +1,12 @@
+Ejder: Linux, 64 bit (x86-64, glibc 2.35 veya üstü)
+
+1. Ejder.vst3 klasörünü (klasörün tamamını) ~/.vst3/ içine kopyala.
+   Ejder dosyası tek başına çalışan sürümdür; her klasörden çalışır.
+2. DAW'ında plugin'leri yeniden tarat.
+
+----------------------------------------------------------------------------------------------------
+Ejder: Linux, 64-bit (x86-64, glibc 2.35 or newer)
+
+1. Copy the whole Ejder.vst3 folder to ~/.vst3/
+   The Ejder file is the standalone version and runs from any folder.
+2. Rescan plugins in your DAW.

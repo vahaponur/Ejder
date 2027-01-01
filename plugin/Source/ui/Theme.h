@@ -57,14 +57,21 @@ inline juce::Colour heat (float amount) noexcept
 }
 
 //======================================================================================
-// Type: Avenir Next in three weights. Sizes are JUCE font heights in pixels.
+// Type: Avenir Next in three weights (elsewhere than on macOS: the system's interface font). Sizes are JUCE font heights in pixels.
 //======================================================================================
 enum class Weight { regular, medium, demi };
 
 inline juce::Font font (float height, Weight weight = Weight::regular, float tracking = 0.0f)
 {
+   #if JUCE_MAC
     const char* const style = weight == Weight::demi ? "Demi Bold" : (weight == Weight::medium ? "Medium" : "Regular");
-    return juce::Font (juce::FontOptions().withName ("Avenir Next").withStyle (style).withHeight (height)).withExtraKerningFactor (tracking);
+    const juce::FontOptions options ("Avenir Next", style, height);
+   #elif JUCE_WINDOWS
+    const juce::FontOptions options ("Segoe UI", weight == Weight::demi ? "Semibold" : "Regular", height);
+   #else
+    const juce::FontOptions options (juce::Font::getDefaultSansSerifFontName(), weight == Weight::demi ? "Bold" : "Regular", 0.9f * height);
+   #endif
+    return juce::Font (options).withExtraKerningFactor (tracking);
 }
 
 /** Small capitals used for control labels and section titles. */

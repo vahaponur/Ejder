@@ -3,7 +3,14 @@ cmake_minimum_required(VERSION 3.22)
 # Must be set before project(): arm64 Macs start at macOS 11.
 set(CMAKE_OSX_DEPLOYMENT_TARGET "11.0" CACHE STRING "Minimum macOS version")
 
+# Windows: link the C++ runtime statically, so that nobody has to install a redistributable.
+set(CMAKE_MSVC_RUNTIME_LIBRARY "MultiThreaded$<$<CONFIG:Debug>:Debug>")
+
 project(Ejder VERSION 1.0.0 LANGUAGES C CXX)
+
+if(MSVC AND NOT CMAKE_CXX_COMPILER_ID MATCHES "Clang")
+    message(FATAL_ERROR "Ejder uses Clang / GCC language extensions. On Windows, configure with clang-cl (see README).")
+endif()
 
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -19,6 +26,12 @@ option(EJDER_BUILD_PLUGIN "Build the JUCE plugin targets (VST3 / AU / Standalone
 option(EJDER_BUILD_TESTS  "Build the core unit tests (no JUCE needed)" ON)
 option(EJDER_COPY_AFTER_BUILD "Copy the built plugins into ~/Library/Audio/Plug-Ins after every build" OFF)
 option(EJDER_STUB_ENGINE "Link the pass-through stub engine (core/stub) instead of core/src/engine" OFF)
+if(APPLE)
+    set(ejder_portable_default OFF)
+else()
+    set(ejder_portable_default ON)
+endif()
+option(EJDER_PORTABLE_MATH "Use core/portable instead of Apple's Accelerate framework (always on outside macOS)" ${ejder_portable_default})
 set(EJDER_CORE_MODULES "" CACHE STRING
     "Semicolon-separated list of core modules (sub-folders of core/src) to build. Empty = all of them, 'none' = only the shared basics.")
 set(EJDER_SANITIZE "" CACHE STRING "Sanitizers for core + tests, e.g. 'address', 'undefined', 'address,undefined', 'thread'")
@@ -74,8 +87,17 @@ message(STATUS "Ejder core modules: ${EJDER_ACTIVE_MODULES}  (stub engine: ${EJD
 
 add_library(ejder_core STATIC ${EJDER_CORE_SOURCES})
 target_include_directories(ejder_core PUBLIC "${CMAKE_CURRENT_SOURCE_DIR}/core/include")
-target_compile_options(ejder_core PRIVATE -Wall -Wextra -Wpedantic -Wshadow -Wconversion -Wno-sign-conversion)
-if(APPLE)
+if(MSVC)
+    # clang-cl: its own -Wall means "every warning there is"
+    target_compile_options(ejder_core PRIVATE /clang:-Wall -Wextra -Wshadow -Wconversion -Wno-sign-conversion)
+    target_compile_definitions(ejder_core PUBLIC _USE_MATH_DEFINES NOMINMAX _CRT_SECURE_NO_WARNINGS)
+else()
+    target_compile_options(ejder_core PRIVATE -Wall -Wextra -Wpedantic -Wshadow -Wconversion -Wno-sign-conversion)
+endif()
+if(EJDER_PORTABLE_MATH OR NOT APPLE)
+    target_sources(ejder_core PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/core/portable/PortableMath.cpp")
+    target_include_directories(ejder_core PUBLIC "${CMAKE_CURRENT_SOURCE_DIR}/core/portable")
+else()
     target_link_libraries(ejder_core PUBLIC "-framework Accelerate")
 endif()
 find_package(Threads REQUIRED)
@@ -97,6 +119,9 @@ if(EJDER_BUILD_TESTS)
         set_tests_properties(${test_name} PROPERTIES TIMEOUT 900)
     endforeach()
 
+    if(NOT APPLE)
+        set(EJDER_BENCH_SOURCES "") # the measurement tools compare with Accelerate and ask the Mach kernel
+    endif()
     foreach(bench_src ${EJDER_BENCH_SOURCES})
         get_filename_component(bench_name "${bench_src}" NAME_WE)
         add_executable(${bench_name} "${bench_src}")

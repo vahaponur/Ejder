@@ -149,8 +149,14 @@ PresetManager::~PresetManager()
 
 juce::File PresetManager::getDefaultUserPresetDirectory()
 {
+   #if JUCE_MAC
     return juce::File::getSpecialLocation (juce::File::userHomeDirectory)
         .getChildFile ("Library/Audio/Presets/Vahap Labs/Ejder");
+   #else
+    // Windows: %APPDATA%, Linux: ~/.config
+    return juce::File::getSpecialLocation (juce::File::userApplicationDataDirectory)
+        .getChildFile ("Vahap Labs/Ejder/Presets");
+   #endif
 }
 
 juce::String PresetManager::makeLegalName (const juce::String& name)

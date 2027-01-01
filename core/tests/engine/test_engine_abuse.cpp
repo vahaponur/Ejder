@@ -1,6 +1,7 @@
 // Acceptance criteria j (abuse) and k (real-time safety).
 
 #include "engine/test_engine_util.h"
+#include "platform.h"
 
 #include <atomic>
 #include <cstdlib>
@@ -24,12 +25,6 @@ void countMallocEvent (uint32_t, uintptr_t, uintptr_t, uintptr_t, uintptr_t, uin
         ++mallocEvents;
 }
 } // namespace
-
-extern "C"
-{
-typedef void (MallocLogger) (uint32_t type, uintptr_t arg1, uintptr_t arg2, uintptr_t arg3, uintptr_t result, uint32_t numHotFramesToSkip);
-extern MallocLogger* malloc_logger __attribute__ ((weak_import));
-}
 
 void* operator new (std::size_t size)
 {
@@ -238,7 +233,7 @@ TEST_CASE ("k: setParams(), setTransport() and process() never touch the heap")
         Abuser abuser (firstMode == CrossoverMode::LinearPhase ? 41 : 42);
         abuser.params.global.crossoverMode = firstMode;
 
-        const bool haveLogger = &malloc_logger != nullptr;
+        const bool haveLogger = kHasMallocHook;
         if (haveLogger)
             malloc_logger = countMallocEvent;
         watching = true;

@@ -73,9 +73,14 @@ Header::Header (Context& c)
     save.onClick = [this] { if (onSaveAs != nullptr) onSaveAs(); };
     presetBox.onClick = [this] { showPresetMenu(); };
 
-    undo.setTip ("Undo (Cmd+Z).");
+   #if JUCE_MAC
+    const juce::String undoKey = "Cmd+Z";
+   #else
+    const juce::String undoKey = "Ctrl+Z";
+   #endif
+    undo.setTip ("Undo (" + undoKey + ").");
     undo.onClick = [this] { ctx.processor.undo(); };
-    redo.setTip ("Redo (Shift+Cmd+Z).");
+    redo.setTip ("Redo (Shift+" + undoKey + ").");
     redo.onClick = [this] { ctx.processor.redo(); };
 
     slotA.setTip ("Compare slot A. The lit slot is the one you hear and edit.");

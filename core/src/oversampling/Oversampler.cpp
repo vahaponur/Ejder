@@ -6,14 +6,23 @@
 #include <cstddef>
 #include <cstring>
 
-// The filters run on NEON where there is NEON and on a plain C++ version of the same operations
-// elsewhere. Both give bit-identical output; defining EJDER_OVERSAMPLER_PORTABLE selects the
-// plain version on an ARM machine too, which is how it is tested.
+// The filters run on NEON where there is NEON, on SSE2 on Intel, and on a plain C++ version of the
+// same operations elsewhere. The plain version gives the same output as NEON, bit for bit; defining
+// EJDER_OVERSAMPLER_PORTABLE selects it on any machine, which is how it is tested. The SSE2 version
+// rounds the product and the sum separately (fused operations would need a newer processor than the
+// oldest ones supported): it differs in the last bit, but is just as independent of the block size.
 #if defined (__ARM_NEON) && ! defined (EJDER_OVERSAMPLER_PORTABLE)
  #define EJDER_OS_NEON 1
  #include <arm_neon.h>
 #else
  #define EJDER_OS_NEON 0
+#endif
+
+#if defined (__SSE2__) && ! defined (EJDER_OVERSAMPLER_PORTABLE)
+ #define EJDER_OS_SSE2 1
+ #include <emmintrin.h>
+#else
+ #define EJDER_OS_SSE2 0
 #endif
 
 // The convolution kernels must be inlined into their callers together with the lambdas they
@@ -155,6 +164,40 @@ EJDER_OS_INLINE void loadDeinterleaved (const float* p, Vec& even, Vec& odd) noe
     const float32x4x2_t pair = vld2q_f32 (p);
     even = pair.val[0];
     odd = pair.val[1];
+}
+
+#elif EJDER_OS_SSE2
+
+using Vec = __m128;
+
+EJDER_OS_INLINE Vec zero() noexcept                                { return _mm_setzero_ps(); }
+EJDER_OS_INLINE Vec load (const float* p) noexcept                 { return _mm_loadu_ps (p); }
+EJDER_OS_INLINE void store (float* p, Vec v) noexcept              { _mm_storeu_ps (p, v); }
+EJDER_OS_INLINE Vec add (Vec a, Vec b) noexcept                    { return _mm_add_ps (a, b); }
+EJDER_OS_INLINE Vec fmaEach (Vec acc, Vec x, Vec k) noexcept       { return _mm_add_ps (acc, _mm_mul_ps (x, k)); }
+
+template <int Lane>
+EJDER_OS_INLINE Vec fmaLane (Vec acc, Vec x, Vec k) noexcept       { return fmaEach (acc, x, _mm_shuffle_ps (k, k, _MM_SHUFFLE (Lane, Lane, Lane, Lane))); }
+
+EJDER_OS_INLINE Vec fmaScalar (Vec acc, Vec x, float k) noexcept   { return fmaEach (acc, x, _mm_set1_ps (k)); }
+
+EJDER_OS_INLINE float sumOfPairs (Vec v) noexcept
+{
+    const Vec pairs = _mm_add_ps (_mm_shuffle_ps (v, v, _MM_SHUFFLE (2, 2, 0, 0)), _mm_shuffle_ps (v, v, _MM_SHUFFLE (3, 3, 1, 1)));
+    return _mm_cvtss_f32 (_mm_add_ss (pairs, _mm_movehl_ps (pairs, pairs)));
+}
+
+EJDER_OS_INLINE void storeInterleaved (float* p, Vec even, Vec odd) noexcept
+{
+    _mm_storeu_ps (p, _mm_unpacklo_ps (even, odd));
+    _mm_storeu_ps (p + 4, _mm_unpackhi_ps (even, odd));
+}
+
+EJDER_OS_INLINE void loadDeinterleaved (const float* p, Vec& even, Vec& odd) noexcept
+{
+    const Vec a = _mm_loadu_ps (p), b = _mm_loadu_ps (p + 4);
+    even = _mm_shuffle_ps (a, b, _MM_SHUFFLE (2, 0, 2, 0));
+    odd = _mm_shuffle_ps (a, b, _MM_SHUFFLE (3, 1, 3, 1));
 }
 
 #else

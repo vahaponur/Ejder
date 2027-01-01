@@ -1,6 +1,7 @@
 # build output (bound to the folder it was made in)
 /build/
 /build-*/
+/dist/
 
 # local copies of JUCE and pluginval: dependencies, not part of this repository (see README.md)
 /third_party/

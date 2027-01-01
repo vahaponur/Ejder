@@ -2,6 +2,7 @@
 
 #include "tfw.h"
 #include "cpu_time.h"
+#include "platform.h"
 
 #include "ejder/Basics.h"
 #include "ejder/Crossover.h"
@@ -18,16 +19,6 @@
 #include <vector>
 
 using namespace ejder;
-
-// libmalloc calls this hook, when it is set, for every allocation and deallocation in the process,
-// whoever makes it (it is what the system's allocation tracing uses). The test below uses it to
-// prove that the audio path stays off the heap, Accelerate included. Weakly imported: should a
-// future system library drop the symbol, the test says that it could not check.
-extern "C"
-{
-typedef void (MallocLogger) (uint32_t type, uintptr_t arg1, uintptr_t arg2, uintptr_t arg3, uintptr_t result, uint32_t numHotFramesToSkip);
-extern MallocLogger* malloc_logger __attribute__ ((weak_import));
-}
 
 namespace
 {
@@ -471,7 +462,7 @@ TEST_CASE ("in-place use: a band may be written over an input buffer")
 //======================================================================================
 TEST_CASE ("the audio path never touches the heap")
 {
-    if (&malloc_logger == nullptr)
+    if (! kHasMallocHook)
     {
         std::printf ("    libmalloc's logger hook is not available on this system: not checked\n");
         return;
@@ -538,7 +529,7 @@ TEST_CASE ("the audio path never touches the heap")
     std::printf ("    %d process() calls with settings changes in between: %d heap events (the hook counted %d for one std::vector)\n", calls, total, probeEvents);
     CHECK (total == 0);
    #if ! defined (__SANITIZE_ADDRESS__) && ! defined (__SANITIZE_THREAD__) \
-       && ! (defined (__has_feature) && (__has_feature (address_sanitizer) || __has_feature (thread_sanitizer)))
+       && ! __has_feature (address_sanitizer) && ! __has_feature (thread_sanitizer)
     CHECK (probeEvents >= 2); // under the address and thread sanitizers the allocator is replaced and the hook stays silent
    #endif
 }

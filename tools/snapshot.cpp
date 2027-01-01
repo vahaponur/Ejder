@@ -27,8 +27,11 @@
 #include <juce_audio_processors/juce_audio_processors.h>
 #include <juce_gui_basics/juce_gui_basics.h>
 
-#include <CoreFoundation/CoreFoundation.h>
-#include <cxxabi.h>
+#include "platform.h"
+
+#if ! JUCE_WINDOWS
+ #include <cxxabi.h>
+#endif
 #include <iostream>
 #include <random>
 
@@ -38,7 +41,7 @@ namespace
 {
 void pump (double seconds)
 {
-    CFRunLoopRunInMode (kCFRunLoopDefaultMode, seconds, false);
+    pumpMessages (seconds);
 }
 
 //======================================================================================
@@ -380,12 +383,16 @@ struct Driver
 
     static juce::String className (juce::Component& c)
     {
+       #if JUCE_WINDOWS
+        return typeid (c).name();
+       #else
         int status = 0;
         const char* mangled = typeid (c).name();
         char* demangled = abi::__cxa_demangle (mangled, nullptr, nullptr, &status);
         juce::String s (status == 0 && demangled != nullptr ? demangled : mangled);
         std::free (demangled);
         return s;
+       #endif
     }
 
     void dumpTree (juce::Component& c, int depth)

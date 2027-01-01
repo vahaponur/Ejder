@@ -4,6 +4,7 @@
 //     that ThreadSanitizer is pointed at for the whole chain FIFO -> analyzer and the meter).
 
 #include "tfw.h"
+#include "platform.h"
 
 #include "ejder/Analyzer.h"
 #include "ejder/Meters.h"
@@ -13,7 +14,6 @@
 #include <cmath>
 #include <cstdlib>
 #include <new>
-#include <pthread.h>
 #include <thread>
 #include <vector>
 
@@ -29,13 +29,13 @@ using namespace ejder;
 namespace
 {
 std::atomic<long> gNewCalls { 0 }, gMallocEvents { 0 };
-std::atomic<pthread_t> gWatchedThread { nullptr };
+std::atomic<std::thread::id> gWatchedThread {};
 
 // Counts the heap events of the thread under test only: the hook sees the whole process, and
 // what a system thread does in the background is not the analyzer's business.
 void countMallocEvent (uint32_t, uintptr_t, uintptr_t, uintptr_t, uintptr_t, uint32_t)
 {
-    if (pthread_equal (pthread_self(), gWatchedThread.load (std::memory_order_relaxed)))
+    if (std::this_thread::get_id() == gWatchedThread.load (std::memory_order_relaxed))
         gMallocEvents.fetch_add (1, std::memory_order_relaxed);
 }
 
@@ -50,18 +50,11 @@ void* allocate (std::size_t size)
 void* allocateAligned (std::size_t size, std::align_val_t alignment)
 {
     gNewCalls.fetch_add (1, std::memory_order_relaxed);
-    void* p = nullptr;
-    if (posix_memalign (&p, std::max (sizeof (void*), (std::size_t) alignment), size != 0 ? size : 1) == 0)
+    if (void* p = alignedAllocate ((std::size_t) alignment, size))
         return p;
     throw std::bad_alloc();
 }
 } // namespace
-
-extern "C"
-{
-typedef void (malloc_logger_t) (uint32_t type, uintptr_t arg1, uintptr_t arg2, uintptr_t arg3, uintptr_t result, uint32_t framesToSkip);
-extern malloc_logger_t* malloc_logger;
-}
 
 void* operator new (std::size_t size) { return allocate (size); }
 void* operator new[] (std::size_t size) { return allocate (size); }
@@ -71,16 +64,16 @@ void operator delete (void* p) noexcept { std::free (p); }
 void operator delete[] (void* p) noexcept { std::free (p); }
 void operator delete (void* p, std::size_t) noexcept { std::free (p); }
 void operator delete[] (void* p, std::size_t) noexcept { std::free (p); }
-void operator delete (void* p, std::align_val_t) noexcept { std::free (p); }
-void operator delete[] (void* p, std::align_val_t) noexcept { std::free (p); }
-void operator delete (void* p, std::size_t, std::align_val_t) noexcept { std::free (p); }
-void operator delete[] (void* p, std::size_t, std::align_val_t) noexcept { std::free (p); }
+void operator delete (void* p, std::align_val_t) noexcept { alignedRelease (p); }
+void operator delete[] (void* p, std::align_val_t) noexcept { alignedRelease (p); }
+void operator delete (void* p, std::size_t, std::align_val_t) noexcept { alignedRelease (p); }
+void operator delete[] (void* p, std::size_t, std::align_val_t) noexcept { alignedRelease (p); }
 
 //======================================================================================
 TEST_CASE ("no heap allocation anywhere in the data path after prepare() / setSettings()")
 {
     // Does the malloc hook see anything in this build?
-    gWatchedThread.store (pthread_self());
+    gWatchedThread.store (std::this_thread::get_id());
     malloc_logger = countMallocEvent;
     {
         void* volatile probe = std::malloc (64);

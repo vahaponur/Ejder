@@ -1,0 +1,259 @@
+# Compiles, tests and packages Ejder from the public source code, in the open.
+#
+#   - Every push, outside pull request and manual run builds and tests all platforms. The results
+#     are attached to the run page under "Artifacts".
+#   - A tag such as v1.0.0 (it must match the version in CMakeLists.txt) also publishes a release
+#     with the finished downloads, if everything has passed.
+#
+# For trust: only GitHub's own actions are used, each pinned to an exact commit. JUCE and pluginval
+# are pinned too. Nothing is cached between runs, and no step that compiles or tests has write access.
+name: Build
+
+on:
+  push:
+    branches: ["**"]
+    tags: ["v*"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: ${{ !startsWith(github.ref, 'refs/tags/') }}
+
+defaults:
+  run:
+    shell: bash
+
+env:
+  JUCE_COMMIT: 91ad83ae34a81e0833b1a2b0866f54846370ae53 # JUCE 8.0.15
+  PLUGINVAL_VERSION: v1.0.4
+
+jobs:
+  build:
+    name: ${{ matrix.label }}
+    # A pull request from a branch of this repository has already been built by the push.
+    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name != github.repository
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - label: macOS-universal
+            runner: macos-15
+            cmake_args: -DCMAKE_OSX_ARCHITECTURES=arm64;x86_64
+            pluginval: pluginval_macOS.zip
+            pluginval_sha256: 3c4c533bda0c5059eea3ddaea752d757ee2025041f0f47e6bcb0e87f6082b29f
+          - label: Windows-x64
+            runner: windows-2022
+            cmake_args: -A x64 -T ClangCL
+            pluginval: pluginval_Windows.zip
+            pluginval_sha256: c08e61ce3b96db41636f8ec7e76f4c7e2c13ebdac7fa1b5a1f52b4f32ec715ab
+          - label: Linux-x64
+            runner: ubuntu-22.04 # an older system, so that the result also runs on older ones
+            cmake_args: -DCMAKE_C_COMPILER=clang -DCMAKE_CXX_COMPILER=clang++
+            pluginval: pluginval_Linux.zip
+            pluginval_sha256: c01c49d8063965c4c2dea8324468336768f5c9139e0b1caebde14c2400b55352
+
+    steps:
+      - name: Get the source code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Get JUCE
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: juce-framework/JUCE
+          ref: ${{ env.JUCE_COMMIT }}
+          path: third_party/JUCE
+          persist-credentials: false
+
+      - name: Install Linux libraries
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            clang pkg-config libasound2-dev libjack-jackd2-dev ladspa-sdk \
+            libfreetype-dev libfontconfig1-dev fonts-dejavu-core \
+            libx11-dev libxcomposite-dev libxcursor-dev libxext-dev \
+            libxinerama-dev libxrandr-dev libxrender-dev \
+            libglu1-mesa-dev mesa-common-dev xvfb xauth
+
+      - name: Configure
+        env:
+          CMAKE_ARGS: ${{ matrix.cmake_args }}
+        run: |
+          read -ra args <<< "$CMAKE_ARGS"
+          cmake -B build -DCMAKE_BUILD_TYPE=Release "${args[@]}"
+
+      - name: Compile
+        run: cmake --build build --config Release --parallel 4
+
+      # One test at a time: some of them measure how long the code takes.
+      - name: Test the sound engine
+        run: ctest --test-dir build -C Release --output-on-failure
+
+      - name: Test the plugin layer
+        if: ${{ !cancelled() }}
+        run: |
+          tools=build; if [ "$RUNNER_OS" = "Windows" ]; then tools=build/Release; fi
+          run=(); if [ "$RUNNER_OS" = "Linux" ]; then run=(xvfb-run -a); fi
+          mkdir -p screenshots
+          ${run[@]+"${run[@]}"} "$tools/ejder_snapshot" --run 1.5 --shot "screenshots/Ejder-$RUNNER_OS.png"
+          ${run[@]+"${run[@]}"} "$tools/ejder_processor_check"
+
+      - name: Package
+        env:
+          LABEL: ${{ matrix.label }}
+        run: |
+          ./scripts/package.sh "$LABEL" build dist
+          {
+            echo "### $LABEL"
+            echo '```'
+            cat dist/*/BUILD-INFO.txt dist/*.sha256
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      # From here on: the files people will download, not the build folder.
+      - name: Validate the packaged VST3 with pluginval
+        env:
+          LABEL: ${{ matrix.label }}
+          PLUGINVAL_ZIP: ${{ matrix.pluginval }}
+          PLUGINVAL_SHA256: ${{ matrix.pluginval_sha256 }}
+        run: |
+          curl -fsSL --retry 3 -o pluginval.zip "https://github.com/Tracktion/pluginval/releases/download/$PLUGINVAL_VERSION/$PLUGINVAL_ZIP"
+          echo "$PLUGINVAL_SHA256  pluginval.zip" > pluginval.sha256
+          if command -v sha256sum >/dev/null; then sha256sum -c pluginval.sha256; else shasum -a 256 -c pluginval.sha256; fi
+          mkdir pluginval && (cd pluginval && cmake -E tar xf ../pluginval.zip)
+          run=()
+          case "$RUNNER_OS" in
+            macOS)   exe=pluginval/pluginval.app/Contents/MacOS/pluginval ;;
+            Windows) exe=pluginval/pluginval.exe ;;
+            Linux)   exe=pluginval/pluginval; run=(xvfb-run -a) ;;
+          esac
+          chmod +x "$exe"
+          plugin="$(ls -d dist/Ejder-*-"$LABEL"/Ejder.vst3)"
+          ${run[@]+"${run[@]}"} "$exe" --strictness-level 10 --validate-in-process --timeout-ms 600000 --validate "$plugin"
+
+      - name: Validate the packaged Audio Unit with auval
+        if: runner.os == 'macOS'
+        run: ./scripts/ci-auval.sh dist/Ejder-*.zip
+
+      - name: Upload the download
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: Ejder-${{ matrix.label }}
+          path: |
+            dist/*.zip
+            dist/*.tar.gz
+            dist/*.sha256
+          if-no-files-found: error
+          compression-level: 0
+
+      - name: Upload interface screenshots
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: Screenshots-${{ matrix.label }}
+          path: screenshots/*.png
+          if-no-files-found: ignore
+
+  # The universal build is made on an Apple Silicon Mac. This runs its other half on an Intel one.
+  intel-mac:
+    name: macOS on Intel
+    needs: build
+    runs-on: macos-15-intel
+    timeout-minutes: 90
+    steps:
+      - name: Get the source code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Get the finished download
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: Ejder-macOS-universal
+          path: dist
+
+      - name: Validate the packaged Audio Unit with auval
+        run: ./scripts/ci-auval.sh dist/Ejder-*.zip
+
+      - name: Compile and test the sound engine
+        run: |
+          cmake -B build -DCMAKE_BUILD_TYPE=Release -DEJDER_BUILD_PLUGIN=OFF
+          cmake --build build --parallel 4
+          ctest --test-dir build --output-on-failure
+
+  # Signs a public statement that ties each download to this repository, commit and workflow run.
+  # Anyone can check it with: gh attestation verify <file> --repo <owner>/<repository>
+  provenance:
+    name: Provenance
+    needs: [build, intel-mac]
+    if: github.event_name != 'pull_request' && (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/v'))
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+      id-token: write
+      attestations: write
+    steps:
+      - name: Get the finished downloads
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          pattern: Ejder-*
+          path: dist
+          merge-multiple: true
+
+      - name: Attest
+        uses: actions/attest-build-provenance@0f67c3f4856b2e3261c31976d6725780e5e4c373 # v4.1.1
+        with:
+          subject-path: |
+            dist/*.zip
+            dist/*.tar.gz
+
+  # Only for version tags, and only after everything above has passed.
+  release:
+    name: Publish the release
+    needs: [build, intel-mac, provenance]
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - name: Get the source code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Check that the tag matches the version
+        run: |
+          version="$(sed -n 's/^project(Ejder VERSION \([0-9.]*\).*/\1/p' CMakeLists.txt)"
+          if [ "v$version" != "$GITHUB_REF_NAME" ]; then
+            echo "::error::Tag $GITHUB_REF_NAME does not match version $version in CMakeLists.txt"; exit 1
+          fi
+
+      - name: Get the finished downloads
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          pattern: Ejder-*
+          path: dist
+          merge-multiple: true
+
+      - name: Publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd dist
+          sha256sum --check ./*.sha256
+          cat ./*.sha256 > SHA256SUMS.txt
+          {
+            sed "s/@VERSION@/${GITHUB_REF_NAME#v}/g" ../.github/release-notes.md
+            echo
+            echo "Built from commit $GITHUB_SHA by [this workflow run]($GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID)."
+          } > ../notes.md
+          gh release create "$GITHUB_REF_NAME" ./*.zip ./*.tar.gz SHA256SUMS.txt \
+            --repo "$GITHUB_REPOSITORY" --verify-tag --title "Ejder ${GITHUB_REF_NAME#v}" --notes-file ../notes.md

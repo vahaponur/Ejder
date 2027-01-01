@@ -25,9 +25,12 @@
 #include <juce_audio_processors/juce_audio_processors.h>
 #include <juce_gui_basics/juce_gui_basics.h>
 
-#include <CoreFoundation/CoreFoundation.h>
-#include <dlfcn.h>
-#include <pthread.h>
+#include "platform.h"
+
+#if JUCE_MAC
+ #include <dlfcn.h>
+ #include <pthread.h>
+#endif
 
 #include <atomic>
 #include <cmath>
@@ -55,19 +58,25 @@ juce::AudioProcessor* JUCE_CALLTYPE createPluginFilter();
  #endif
 #endif
 
+// Replacing malloc like this is a macOS affair (two-level namespaces, dlsym that does not allocate).
+// The code under test is the same everywhere.
+#if ! JUCE_MAC && ! defined (EJDER_CHECK_RT_PROBE)
+ #define EJDER_CHECK_RT_PROBE 0
+#endif
+
 #ifndef EJDER_CHECK_RT_PROBE
  #define EJDER_CHECK_RT_PROBE 1
 #endif
 
 namespace rtprobe
 {
-static std::atomic<pthread_t> watchedThread { nullptr };
+static std::atomic<std::thread::id> watchedThread {};
 static std::atomic<int> heapOperations { 0 }, mutexLocks { 0 };
 
 /** Starts / stops counting what the calling thread does. */
 static void watchThisThread (bool shouldWatch) noexcept
 {
-    watchedThread.store (shouldWatch ? pthread_self() : nullptr, std::memory_order_relaxed);
+    watchedThread.store (shouldWatch ? std::this_thread::get_id() : std::thread::id {}, std::memory_order_relaxed);
 }
 
 static void resetCounts() noexcept
@@ -79,8 +88,7 @@ static void resetCounts() noexcept
 #if EJDER_CHECK_RT_PROBE
 static inline bool onWatchedThread() noexcept
 {
-    const auto watched = watchedThread.load (std::memory_order_relaxed);
-    return watched != nullptr && pthread_equal (pthread_self(), watched) != 0;
+    return watchedThread.load (std::memory_order_relaxed) == std::this_thread::get_id();
 }
 
 static inline void noteHeapOperation() noexcept
@@ -232,7 +240,7 @@ void note (const juce::String& text) { noteForTest = text; }
 /** Runs the message loop for a while: timers, AsyncUpdaters and change messages are delivered. */
 void pump (double seconds = 0.02)
 {
-    CFRunLoopRunInMode (kCFRunLoopDefaultMode, seconds, false);
+    pumpMessages (seconds);
 }
 
 /** Long enough for the processor's housekeeping timer (80 ms) to fire at least twice. */
